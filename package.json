@@ -1,0 +1,25 @@
+{
+  "name": "yohu",
+  "version": "0.0.0",
+  "private": true,
+  "description": "YoHU — Multiplayer HTML5 Games Platform (monorepo)",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.26.2",
+  "scripts": {
+    "dev:realtime": "pnpm --filter @yohu/realtime dev",
+    "dev:web": "pnpm --filter @yohu/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "db:migrate": "pnpm --filter @yohu/db migrate"
+  },
+  "devDependencies": {
+    "tsx": "^4.22.4",
+    "typescript": "^5.9.3"
+  }
+}

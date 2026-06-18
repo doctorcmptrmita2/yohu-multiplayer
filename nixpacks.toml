@@ -1,0 +1,15 @@
+# Railway / Nixpacks yapılandırması — REALTIME servisi (Node + ws).
+# Web buraya deploy EDİLMEZ (o statik export ile Hostinger'a gider).
+# Realtime, workspace TS kaynaklarını tsx ile çalışma anında çalıştırır → build yok.
+
+providers = ["node"]
+
+[phases.install]
+cmds = ["pnpm install --no-frozen-lockfile"]
+
+# Build adımını boşa al (web'i derlemeye çalışmasın; realtime build istemiyor).
+[phases.build]
+cmds = ["echo 'realtime: tsx runtime, derleme yok'"]
+
+[start]
+cmd = "node --import tsx apps/realtime/src/index.ts"

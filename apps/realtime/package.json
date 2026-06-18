@@ -1,0 +1,36 @@
+{
+  "name": "@yohu/realtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node --import tsx src/index.ts",
+    "e2e": "node scripts/e2e.mjs",
+    "e2e:bot": "node scripts/e2e-bot.mjs",
+    "e2e:chess": "node scripts/e2e-chess.mjs",
+    "e2e:draw": "node scripts/e2e-draw.mjs",
+    "e2e:persist": "node scripts/e2e-persist.mjs",
+    "e2e:accumulate": "node scripts/e2e-accumulate.mjs",
+    "e2e:account": "node scripts/e2e-account.mjs",
+    "e2e:me": "node scripts/e2e-me.mjs",
+    "e2e:ttt": "node scripts/e2e-ttt.mjs",
+    "e2e:achievements": "node scripts/e2e-achievements.mjs",
+    "e2e:shop": "node scripts/e2e-shop.mjs",
+    "e2e:reconnect": "RT_RECONNECT_MS=3000 node scripts/e2e-reconnect.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@yohu/auth": "workspace:*",
+    "@yohu/db": "workspace:*",
+    "@yohu/game-core": "workspace:*",
+    "@yohu/games-logic": "workspace:*",
+    "@yohu/protocol": "workspace:*",
+    "tsx": "^4.19.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.7.2"
+  }
+}

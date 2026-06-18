@@ -1,0 +1,39 @@
+# Sprint 0 infra. Postgres + Redis hazır dursun; realtime şimdilik in-memory çalışır.
+# Faz ilerleyince realtime servisi de buraya container olarak eklenecek.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: yohu-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: yohu
+      POSTGRES_PASSWORD: yohu_dev
+      POSTGRES_DB: yohu
+    ports:
+      - "5432:5432"
+    volumes:
+      - yohu_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yohu"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: yohu-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - yohu_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  yohu_pgdata:
+  yohu_redisdata:
